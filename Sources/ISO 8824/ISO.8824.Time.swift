@@ -6,13 +6,14 @@ extension ISO.`8824` {
 
 extension ISO.`8824`.Time {
     @inlinable
-    static func daysInMonth(_ month: Int, ofYear year: Int) -> Int? {
+    static func daysInMonth(_ month: Cardinal, ofYear year: Cardinal) -> Cardinal? {
         switch month {
         case 1:
             return 31
 
         case 2:
 
+            let year = Int(clamping: year)
             let isLeapYear = (year % 4 == 0) && ((year % 100 != 0) || (year % 400 == 0))
             return isLeapYear ? 29 : 28
 

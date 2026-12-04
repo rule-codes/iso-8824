@@ -46,13 +46,15 @@ extension ISO.`8824`.Integer.Bytes.Index: Comparable {
 }
 
 extension ISO.`8824`.Integer.Bytes.Index: Strideable {
+    public typealias Stride = Int
+
     @inlinable
-    public func advanced(by n: Int) -> Self {
+    public func advanced(by n: Stride) -> Self {
         return Self(byteNumber: self._byteNumber - n)
     }
 
     @inlinable
-    public func distance(to other: Self) -> Int {
+    public func distance(to other: Self) -> Stride {
 
         return self._byteNumber - other._byteNumber
     }

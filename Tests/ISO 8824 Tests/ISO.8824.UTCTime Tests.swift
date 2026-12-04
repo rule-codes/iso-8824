@@ -29,24 +29,24 @@ extension `ISO.8824.UTCTime Tests`.Test {
 
         func modify(
             of time: ISO.`8824`.UTCTime,
-            year: Int = 0,
-            month: Int = 0,
-            day: Int = 0,
-            hours: Int = 0,
-            minutes: Int = 0,
-            seconds: Int = 0
+            year: Cardinal? = nil,
+            month: Cardinal? = nil,
+            day: Cardinal? = nil,
+            hours: Cardinal? = nil,
+            minutes: Cardinal? = nil,
+            seconds: Cardinal? = nil
         ) throws -> ISO.`8824`.UTCTime {
             try ISO.`8824`.UTCTime(
-                year: time.year + year,
-                month: time.month + month,
-                day: time.day + day,
-                hours: time.hours + hours,
-                minutes: time.minutes + minutes,
-                seconds: time.seconds + seconds
+                year: year ?? time.year,
+                month: month ?? time.month,
+                day: day ?? time.day,
+                hours: hours ?? time.hours,
+                minutes: minutes ?? time.minutes,
+                seconds: seconds ?? time.seconds
             )
         }
 
-        let integerTransformable: [(ISO.`8824`.UTCTime, Int) throws -> ISO.`8824`.UTCTime] = [
+        let replacements: [(ISO.`8824`.UTCTime, Cardinal) throws -> ISO.`8824`.UTCTime] = [
             { try modify(of: $0, year: $1) },
             { try modify(of: $0, month: $1) },
             { try modify(of: $0, day: $1) },
@@ -58,9 +58,10 @@ extension `ISO.8824.UTCTime Tests`.Test {
         var transformationsAndResults: [(ISO.`8824`.UTCTime, ExpectedComparisonResult)] = []
         transformationsAndResults.append((original, .equal))
 
-        for transform in integerTransformable {
-            transformationsAndResults.append((try transform(original, 1), .greaterThan))
-            transformationsAndResults.append((try transform(original, -1), .lessThan))
+        for (index, replace) in replacements.enumerated() {
+            let (larger, smaller): (Cardinal, Cardinal) = index == 0 ? (2021, 2019) : (4, 2)
+            transformationsAndResults.append((try replace(original, larger), .greaterThan))
+            transformationsAndResults.append((try replace(original, smaller), .lessThan))
         }
 
         transformationsAndResults.append(

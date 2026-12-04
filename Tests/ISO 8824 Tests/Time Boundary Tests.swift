@@ -6,11 +6,11 @@ enum `Time Boundary Tests` {}
 extension `Time Boundary Tests` {
     @Suite
     struct `ASN.1 time boundaries` {
-        private func utc(_ year: Int, _ month: Int = 1, _ day: Int = 1, _ h: Int = 0, _ m: Int = 0, _ s: Int = 0) throws(ISO.`8824`.Error) -> ISO.`8824`.UTCTime {
+        private func utc(_ year: Cardinal, _ month: Cardinal = 1, _ day: Cardinal = 1, _ h: Cardinal = 0, _ m: Cardinal = 0, _ s: Cardinal = 0) throws(ISO.`8824`.Error) -> ISO.`8824`.UTCTime {
             try ISO.`8824`.UTCTime(year: year, month: month, day: day, hours: h, minutes: m, seconds: s)
         }
 
-        private func generalized(_ year: Int, _ month: Int, _ day: Int) throws(ISO.`8824`.Error) -> ISO.`8824`.GeneralizedTime {
+        private func generalized(_ year: Cardinal, _ month: Cardinal, _ day: Cardinal) throws(ISO.`8824`.Error) -> ISO.`8824`.GeneralizedTime {
             try ISO.`8824`.GeneralizedTime(year: year, month: month, day: day, hours: 0, minutes: 0, seconds: 0, fractionalSeconds: 0)
         }
 
@@ -39,7 +39,7 @@ extension `Time Boundary Tests` {
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 0) }
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 24) }
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 60) }
-            #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 0, -1) }
+            #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 0, 62) }
         }
     }
 }

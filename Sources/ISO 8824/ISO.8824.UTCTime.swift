@@ -1,21 +1,21 @@
 extension ISO.`8824` {
 
     public struct UTCTime: Hashable, Sendable {
-        @usableFromInline var _year: Int
-        @usableFromInline var _month: Int
-        @usableFromInline var _day: Int
-        @usableFromInline var _hours: Int
-        @usableFromInline var _minutes: Int
-        @usableFromInline var _seconds: Int
+        @usableFromInline var _year: Cardinal
+        @usableFromInline var _month: Cardinal
+        @usableFromInline var _day: Cardinal
+        @usableFromInline var _hours: Cardinal
+        @usableFromInline var _minutes: Cardinal
+        @usableFromInline var _seconds: Cardinal
 
         @inlinable
         public init(
-            year: Int,
-            month: Int,
-            day: Int,
-            hours: Int,
-            minutes: Int,
-            seconds: Int
+            year: Cardinal,
+            month: Cardinal,
+            day: Cardinal,
+            hours: Cardinal,
+            minutes: Cardinal,
+            seconds: Cardinal
         ) throws(ISO.`8824`.Error) {
             self._year = year
             self._month = month
@@ -37,32 +37,32 @@ extension ISO.`8824`.UTCTime {
     }
 
     @inlinable
-    public var year: Int {
+    public var year: Cardinal {
         self._year
     }
 
     @inlinable
-    public var month: Int {
+    public var month: Cardinal {
         self._month
     }
 
     @inlinable
-    public var day: Int {
+    public var day: Cardinal {
         self._day
     }
 
     @inlinable
-    public var hours: Int {
+    public var hours: Cardinal {
         self._hours
     }
 
     @inlinable
-    public var minutes: Int {
+    public var minutes: Cardinal {
         self._minutes
     }
 
     @inlinable
-    public var seconds: Int {
+    public var seconds: Cardinal {
         self._seconds
     }
 
@@ -85,19 +85,19 @@ extension ISO.`8824`.UTCTime {
             )
         }
 
-        guard self._hours >= 0 && self._hours < 24 else {
+        guard self._hours < 24 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid hour for UTCTime \(self._hours)"
             )
         }
 
-        guard self._minutes >= 0 && self._minutes < 60 else {
+        guard self._minutes < 60 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid minute for UTCTime \(self._minutes)"
             )
         }
 
-        guard self._seconds >= 0 && self._seconds <= 61 else {
+        guard self._seconds <= 61 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid seconds for UTCTime \(self._seconds)"
             )

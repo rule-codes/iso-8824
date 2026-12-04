@@ -41,7 +41,7 @@ extension ISO.`8824`.BMPString: ExpressibleByStringLiteral {
                 !(0xD800...0xDFFF).contains(codeUnit)
             })
         else {
-            fatalError(
+            preconditionFailure(
                 "BMPString cannot contain characters outside the Basic Multilingual Plane: '\(value)'"
             )
         }

@@ -123,7 +123,7 @@ extension ISO.`8824`.ObjectIdentifier: ExpressibleByStringLiteral {
     @inlinable
     public init(stringLiteral dotRepresentation: String) {
 
-        do {
+        do throws(ISO.`8824`.Error) {
             try self.init(dotRepresentation: dotRepresentation)
         } catch {
             preconditionFailure("ObjectIdentifier literal must be valid: \(error)")
@@ -159,7 +159,7 @@ extension ISO.`8824`.ObjectIdentifier: ExpressibleByArrayLiteral {
     @inlinable
     public init(arrayLiteral elements: UInt...) {
 
-        do {
+        do throws(ISO.`8824`.Error) {
             try self.init(elements: elements)
         } catch {
             preconditionFailure("ObjectIdentifier literal must be valid: \(error)")
