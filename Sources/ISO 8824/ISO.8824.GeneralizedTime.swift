@@ -1,32 +1,32 @@
 extension ISO.`8824` {
 
     public struct GeneralizedTime: Hashable, Sendable {
-        @usableFromInline var _year: Cardinal
-        @usableFromInline var _month: Cardinal
-        @usableFromInline var _day: Cardinal
-        @usableFromInline var _hours: Cardinal
-        @usableFromInline var _minutes: Cardinal
-        @usableFromInline var _seconds: Cardinal
+        @usableFromInline var _year: Int
+        @usableFromInline var _month: Int
+        @usableFromInline var _day: Int
+        @usableFromInline var _hours: Int
+        @usableFromInline var _minutes: Int
+        @usableFromInline var _seconds: Int
 
         @usableFromInline var _fractionalSeconds: Double
         @usableFromInline var _rawFractionalSeconds: ArraySlice<UInt8>
 
         @inlinable
         public init(
-            year: Cardinal,
-            month: Cardinal,
-            day: Cardinal,
-            hours: Cardinal,
-            minutes: Cardinal,
-            seconds: Cardinal,
+            year: some BinaryInteger,
+            month: some BinaryInteger,
+            day: some BinaryInteger,
+            hours: some BinaryInteger,
+            minutes: some BinaryInteger,
+            seconds: some BinaryInteger,
             fractionalSeconds: Double
         ) throws(ISO.`8824`.Error) {
-            self._year = year
-            self._month = month
-            self._day = day
-            self._hours = hours
-            self._minutes = minutes
-            self._seconds = seconds
+            self._year = Int(clamping: year)
+            self._month = Int(clamping: month)
+            self._day = Int(clamping: day)
+            self._hours = Int(clamping: hours)
+            self._minutes = Int(clamping: minutes)
+            self._seconds = Int(clamping: seconds)
             self._fractionalSeconds = fractionalSeconds
             self._rawFractionalSeconds = ArraySlice<UInt8>()
             try self._rawFractionalSeconds.append(fractionalSeconds: self._fractionalSeconds)
@@ -36,20 +36,20 @@ extension ISO.`8824` {
 
         @inlinable
         public init(
-            year: Cardinal,
-            month: Cardinal,
-            day: Cardinal,
-            hours: Cardinal,
-            minutes: Cardinal,
-            seconds: Cardinal,
+            year: some BinaryInteger,
+            month: some BinaryInteger,
+            day: some BinaryInteger,
+            hours: some BinaryInteger,
+            minutes: some BinaryInteger,
+            seconds: some BinaryInteger,
             rawFractionalSeconds: ArraySlice<UInt8>
         ) throws(ISO.`8824`.Error) {
-            self._year = year
-            self._month = month
-            self._day = day
-            self._hours = hours
-            self._minutes = minutes
-            self._seconds = seconds
+            self._year = Int(clamping: year)
+            self._month = Int(clamping: month)
+            self._day = Int(clamping: day)
+            self._hours = Int(clamping: hours)
+            self._minutes = Int(clamping: minutes)
+            self._seconds = Int(clamping: seconds)
             self._rawFractionalSeconds = rawFractionalSeconds
             self._fractionalSeconds = try Double(
                 fromRawFractionalSeconds: self._rawFractionalSeconds
@@ -68,32 +68,32 @@ extension ISO.`8824`.GeneralizedTime {
     }
 
     @inlinable
-    public var year: Cardinal {
+    public var year: Int {
         self._year
     }
 
     @inlinable
-    public var month: Cardinal {
+    public var month: Int {
         self._month
     }
 
     @inlinable
-    public var day: Cardinal {
+    public var day: Int {
         self._day
     }
 
     @inlinable
-    public var hours: Cardinal {
+    public var hours: Int {
         self._hours
     }
 
     @inlinable
-    public var minutes: Cardinal {
+    public var minutes: Int {
         self._minutes
     }
 
     @inlinable
-    public var seconds: Cardinal {
+    public var seconds: Int {
         self._seconds
     }
 
@@ -110,7 +110,7 @@ extension ISO.`8824`.GeneralizedTime {
     @inlinable
     package func _validate() throws(ISO.`8824`.Error) {
 
-        guard self._year <= 9999 else {
+        guard self._year >= 0 && self._year <= 9999 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid year for GeneralizedTime \(self._year)"
             )
@@ -128,19 +128,19 @@ extension ISO.`8824`.GeneralizedTime {
             )
         }
 
-        guard self._hours < 24 else {
+        guard self._hours >= 0 && self._hours < 24 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid hour for GeneralizedTime \(self._hours)"
             )
         }
 
-        guard self._minutes < 60 else {
+        guard self._minutes >= 0 && self._minutes < 60 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid minute for GeneralizedTime \(self._minutes)"
             )
         }
 
-        guard self._seconds <= 61 else {
+        guard self._seconds >= 0 && self._seconds <= 61 else {
             throw ISO.`8824`.Error.invalidASN1Object(
                 reason: "Invalid seconds for Generalized \(self._seconds)"
             )

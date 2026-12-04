@@ -13,11 +13,17 @@ extension `ISO.8824.GeneralizedTime Tests`.Test {
     @Test(
         arguments: [
 
+            (year: -1, month: 1, day: 1, hours: 1, minutes: 1, seconds: 1),
+
             (year: 2000, month: 0, day: 1, hours: 1, minutes: 1, seconds: 1),
+
+            (year: 2000, month: -1, day: 1, hours: 1, minutes: 1, seconds: 1),
 
             (year: 2000, month: 13, day: 1, hours: 1, minutes: 1, seconds: 1),
 
             (year: 2000, month: 1, day: 0, hours: 1, minutes: 1, seconds: 1),
+
+            (year: 2000, month: 1, day: -1, hours: 1, minutes: 1, seconds: 1),
 
             (year: 2000, month: 1, day: 32, hours: 1, minutes: 1, seconds: 1),
 
@@ -49,20 +55,26 @@ extension `ISO.8824.GeneralizedTime Tests`.Test {
 
             (year: 2000, month: 11, day: 32, hours: 1, minutes: 1, seconds: 1),
 
+            (year: 2000, month: 1, day: 1, hours: -1, minutes: 1, seconds: 1),
+
             (year: 2000, month: 1, day: 1, hours: 24, minutes: 0, seconds: 0),
 
+            (year: 2000, month: 1, day: 1, hours: 0, minutes: -1, seconds: 1),
+
             (year: 2000, month: 1, day: 1, hours: 0, minutes: 60, seconds: 0),
+
+            (year: 2000, month: 1, day: 1, hours: 0, minutes: 0, seconds: -1),
 
             (year: 2000, month: 1, day: 1, hours: 0, minutes: 0, seconds: 62),
         ]
     )
     func `out-of-bounds components rejected by both initializers`(
-        year: Cardinal,
-        month: Cardinal,
-        day: Cardinal,
-        hours: Cardinal,
-        minutes: Cardinal,
-        seconds: Cardinal
+        year: Int,
+        month: Int,
+        day: Int,
+        hours: Int,
+        minutes: Int,
+        seconds: Int
     ) {
         #expect(throws: ISO.`8824`.Error.self) {
             try ISO.`8824`.GeneralizedTime(
@@ -166,26 +178,26 @@ extension `ISO.8824.GeneralizedTime Tests`.Test {
 
         func modify(
             of time: ISO.`8824`.GeneralizedTime,
-            year: Cardinal? = nil,
-            month: Cardinal? = nil,
-            day: Cardinal? = nil,
-            hours: Cardinal? = nil,
-            minutes: Cardinal? = nil,
-            seconds: Cardinal? = nil,
+            year: Int = 0,
+            month: Int = 0,
+            day: Int = 0,
+            hours: Int = 0,
+            minutes: Int = 0,
+            seconds: Int = 0,
             fractionalSeconds: Double = 0
         ) throws -> ISO.`8824`.GeneralizedTime {
             try ISO.`8824`.GeneralizedTime(
-                year: year ?? time.year,
-                month: month ?? time.month,
-                day: day ?? time.day,
-                hours: hours ?? time.hours,
-                minutes: minutes ?? time.minutes,
-                seconds: seconds ?? time.seconds,
+                year: time.year + year,
+                month: time.month + month,
+                day: time.day + day,
+                hours: time.hours + hours,
+                minutes: time.minutes + minutes,
+                seconds: time.seconds + seconds,
                 fractionalSeconds: time.fractionalSeconds + fractionalSeconds
             )
         }
 
-        let replacements: [(ISO.`8824`.GeneralizedTime, Cardinal) throws -> ISO.`8824`.GeneralizedTime] = [
+        let integerTransformable: [(ISO.`8824`.GeneralizedTime, Int) throws -> ISO.`8824`.GeneralizedTime] = [
             { try modify(of: $0, year: $1) },
             { try modify(of: $0, month: $1) },
             { try modify(of: $0, day: $1) },
@@ -197,10 +209,9 @@ extension `ISO.8824.GeneralizedTime Tests`.Test {
         var transformationsAndResults: [(ISO.`8824`.GeneralizedTime, ExpectedComparisonResult)] = []
         transformationsAndResults.append((original, .equal))
 
-        for (index, replace) in replacements.enumerated() {
-            let (larger, smaller): (Cardinal, Cardinal) = index == 0 ? (2021, 2019) : (4, 2)
-            transformationsAndResults.append((try replace(original, larger), .greaterThan))
-            transformationsAndResults.append((try replace(original, smaller), .lessThan))
+        for transform in integerTransformable {
+            transformationsAndResults.append((try transform(original, 1), .greaterThan))
+            transformationsAndResults.append((try transform(original, -1), .lessThan))
         }
 
         transformationsAndResults.append(

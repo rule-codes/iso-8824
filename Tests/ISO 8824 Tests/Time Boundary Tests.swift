@@ -6,11 +6,11 @@ enum `Time Boundary Tests` {}
 extension `Time Boundary Tests` {
     @Suite
     struct `ASN.1 time boundaries` {
-        private func utc(_ year: Cardinal, _ month: Cardinal = 1, _ day: Cardinal = 1, _ h: Cardinal = 0, _ m: Cardinal = 0, _ s: Cardinal = 0) throws(ISO.`8824`.Error) -> ISO.`8824`.UTCTime {
+        private func utc(_ year: Int, _ month: Int = 1, _ day: Int = 1, _ h: Int = 0, _ m: Int = 0, _ s: Int = 0) throws(ISO.`8824`.Error) -> ISO.`8824`.UTCTime {
             try ISO.`8824`.UTCTime(year: year, month: month, day: day, hours: h, minutes: m, seconds: s)
         }
 
-        private func generalized(_ year: Cardinal, _ month: Cardinal, _ day: Cardinal) throws(ISO.`8824`.Error) -> ISO.`8824`.GeneralizedTime {
+        private func generalized(_ year: Int, _ month: Int, _ day: Int) throws(ISO.`8824`.Error) -> ISO.`8824`.GeneralizedTime {
             try ISO.`8824`.GeneralizedTime(year: year, month: month, day: day, hours: 0, minutes: 0, seconds: 0, fractionalSeconds: 0)
         }
 
@@ -32,6 +32,32 @@ extension `Time Boundary Tests` {
         }
 
         @Test
+        func `components take any integer type`() throws {
+            let utc = try ISO.`8824`.UTCTime(
+                year: UInt16(2024),
+                month: UInt8(2),
+                day: Int8(29),
+                hours: Int32(23),
+                minutes: UInt(59),
+                seconds: Int64(60)
+            )
+            #expect(utc == (try self.utc(2024, 2, 29, 23, 59, 60)))
+            let generalized = try ISO.`8824`.GeneralizedTime(
+                year: UInt16(9999),
+                month: UInt8(12),
+                day: UInt8(31),
+                hours: 0,
+                minutes: 0,
+                seconds: 0,
+                fractionalSeconds: 0
+            )
+            #expect(generalized.year == 9999)
+            #expect(throws: ISO.`8824`.Error.self) {
+                try ISO.`8824`.UTCTime(year: UInt64.max, month: 1, day: 1, hours: 0, minutes: 0, seconds: 0)
+            }
+        }
+
+        @Test
         func `each component rejects the first value past its range`() {
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 0) }
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 13) }
@@ -39,7 +65,7 @@ extension `Time Boundary Tests` {
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 0) }
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 24) }
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 60) }
-            #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 0, 62) }
+            #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 0, -1) }
         }
     }
 }

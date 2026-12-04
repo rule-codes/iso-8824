@@ -4,7 +4,7 @@ Use this package when you need ASN.1 values that are valid by construction, such
 
 ## Laws
 
-- The components of a time and the padding of `` ISO.`8824`.BitString `` are `Cardinal`, so none of them can be negative. `` ISO.`8824`.GeneralizedTime `` accepts years 0 to 9999. `` ISO.`8824`.UTCTime `` accepts only 1950 to 2049, the range its two-digit year can name.
+- The components of a time take any integer type; a component out of range throws, also a negative one. The padding of `` ISO.`8824`.BitString `` is a `Cardinal`, so it cannot be negative. `` ISO.`8824`.GeneralizedTime `` accepts years 0 to 9999. `` ISO.`8824`.UTCTime `` accepts only 1950 to 2049, the range its two-digit year can name.
 - Both time types check the day against the Gregorian calendar, so February 29 exists in 2000 and 2024 but not in 1900 or 2100. Seconds may be 0 to 61, to allow leap seconds. Neither type holds a time zone.
 - Times order chronologically, from year down to seconds. `` ISO.`8824`.GeneralizedTime `` then compares the fraction, and finally its digits as written.
 - A fraction of a second must be at least 0 and less than 1. Given as a `Double`, it is kept as plain decimal digits with no exponent and no trailing zeros, so `0.00001` becomes `00001`. Given as raw digits, it must be ASCII digits only with no trailing zero, and no digits means zero.
