@@ -39,3 +39,17 @@ extension UInt64: ISO.`8824`.Integer.Representable {}
 extension Int: ISO.`8824`.Integer.Representable {}
 
 extension UInt: ISO.`8824`.Integer.Representable {}
+
+extension ArraySlice: ISO.`8824`.Integer.Representable where Element == UInt8 {
+    @inlinable
+    public static var isSigned: Bool {
+        return false
+    }
+
+    @inlinable
+    public func withBigEndianIntegerBytes<ReturnType, E: Swift::Error>(
+        _ body: (ArraySlice<UInt8>) throws(E) -> ReturnType
+    ) throws(E) -> ReturnType {
+        return try body(self)
+    }
+}
