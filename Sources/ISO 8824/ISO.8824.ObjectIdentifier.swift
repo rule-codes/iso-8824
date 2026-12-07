@@ -235,7 +235,7 @@ extension Array where Element == UInt8 {
             return
         }
 
-        (1..<bytesToWrite).reversed().forEach { byteNumber in
+        for byteNumber in (1..<bytesToWrite).reversed() {
             let shift = byteNumber * 7
             let byte = UInt8((identifier >> shift) & 0x7f) | 0x80
             self.append(byte)
