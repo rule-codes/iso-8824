@@ -1,6 +1,6 @@
 # iso-8824
 
-Use this package when you need ASN.1 values that are valid by construction, such as object identifiers, times and the restricted character strings, without tying them to an encoding. Start from `` ISO.`8824`.ObjectIdentifier ``, `` ISO.`8824`.GeneralizedTime `` or `` ISO.`8824`.UTCTime ``. To read or write these values as BER or DER bytes, use swift-iso-8825, which builds on this package.
+Use this package when you need ASN.1 values that are valid by construction, such as object identifiers, times and the restricted character strings, without tying them to an encoding. Start from `` ISO.`8824`.ObjectIdentifier ``, `` ISO.`8824`.GeneralizedTime `` or `` ISO.`8824`.UTCTime ``. To read or write these values as BER or DER bytes, use iso-8825, which builds on this package.
 
 ## Laws
 
