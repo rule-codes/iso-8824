@@ -17,16 +17,6 @@ extension ISO.`8824`.BMPString {
     public static var defaultIdentifier: ISO.`8824`.Identifier {
         .bmpString
     }
-
-    @inlinable
-    public func withUnsafeBytes<R, E: Swift::Error>(
-        _ body: (UnsafeRawBufferPointer) throws(E) -> R
-    ) throws(E) -> R {
-        let result = self.bytes.withUnsafeBytes { buffer in
-            Result { () throws(E) -> R in unsafe try body(buffer) }
-        }
-        return try result.get()
-    }
 }
 
 extension ISO.`8824`.BMPString: Hashable {}

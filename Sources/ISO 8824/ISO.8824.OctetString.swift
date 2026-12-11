@@ -23,14 +23,4 @@ extension ISO.`8824`.OctetString: Hashable {}
 
 extension ISO.`8824`.OctetString: Sendable {}
 
-extension ISO.`8824`.OctetString {
-    @inlinable
-    public func withUnsafeBytes<R, E: Swift::Error>(
-        _ body: (UnsafeRawBufferPointer) throws(E) -> R
-    ) throws(E) -> R {
-        let result = self.bytes.withUnsafeBytes { buffer in
-            Result { () throws(E) -> R in unsafe try body(buffer) }
-        }
-        return try result.get()
-    }
-}
+extension ISO.`8824`.OctetString {}

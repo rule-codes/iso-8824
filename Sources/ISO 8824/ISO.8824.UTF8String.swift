@@ -36,16 +36,6 @@ extension ISO.`8824`.UTF8String {
     package static func _isValid(_ bytes: ArraySlice<UInt8>) -> Bool {
         String(validating: bytes, as: UTF8.self) != nil
     }
-
-    @inlinable
-    public func withUnsafeBytes<R, E: Swift::Error>(
-        _ body: (UnsafeRawBufferPointer) throws(E) -> R
-    ) throws(E) -> R {
-        let result = self.bytes.withUnsafeBytes { buffer in
-            Result { () throws(E) -> R in unsafe try body(buffer) }
-        }
-        return try result.get()
-    }
 }
 
 extension ISO.`8824`.UTF8String: Hashable {}

@@ -13,7 +13,7 @@ extension `ISO.8824.UTF8String Tests`.Test {
     @Test
     func `contiguous bytes view matches content`() throws {
         let string = try ISO.`8824`.UTF8String(contentBytes: [1, 2, 3, 4])
-        unsafe string.withUnsafeBytes { #expect(unsafe $0.elementsEqual([1, 2, 3, 4])) }
+        #expect(string.bytes.elementsEqual([1, 2, 3, 4]))
     }
 
     @Test(
@@ -60,7 +60,7 @@ extension `ISO.8824.TeletexString Tests`.Test {
     @Test
     func `contiguous bytes view matches content`() {
         let string = ISO.`8824`.TeletexString(contentBytes: [1, 2, 3, 4])
-        unsafe string.withUnsafeBytes { #expect(unsafe $0.elementsEqual([1, 2, 3, 4])) }
+        #expect(string.bytes.elementsEqual([1, 2, 3, 4]))
     }
 }
 
@@ -75,9 +75,7 @@ extension `ISO.8824.PrintableString Tests`.Test {
     @Test
     func `contiguous bytes view matches content`() throws {
         let string = try ISO.`8824`.PrintableString(contentBytes: [0x54, 0x65, 0x73, 0x74])
-        unsafe string.withUnsafeBytes {
-            #expect(unsafe $0.elementsEqual([0x54, 0x65, 0x73, 0x74]))
-        }
+        #expect(string.bytes.elementsEqual([0x54, 0x65, 0x73, 0x74]))
     }
 
     @Test
@@ -141,9 +139,7 @@ extension `ISO.8824.VisibleString Tests`.Test {
     @Test
     func `contiguous bytes view matches content`() throws {
         let string = try ISO.`8824`.VisibleString(contentBytes: [0x20, 0x30, 0x7a, 0x7e])
-        unsafe string.withUnsafeBytes {
-            #expect(unsafe $0.elementsEqual([0x20, 0x30, 0x7a, 0x7e]))
-        }
+        #expect(string.bytes.elementsEqual([0x20, 0x30, 0x7a, 0x7e]))
     }
 
     @Test
@@ -187,7 +183,7 @@ extension `ISO.8824.UniversalString Tests`.Test {
     @Test
     func `contiguous bytes view matches content`() {
         let string = ISO.`8824`.UniversalString(contentBytes: [1, 2, 3, 4])
-        unsafe string.withUnsafeBytes { #expect(unsafe $0.elementsEqual([1, 2, 3, 4])) }
+        #expect(string.bytes.elementsEqual([1, 2, 3, 4]))
     }
 
     @Test(
@@ -214,7 +210,7 @@ extension `ISO.8824.BMPString Tests`.Test {
     @Test
     func `contiguous bytes view matches content`() {
         let string = ISO.`8824`.BMPString(contentBytes: [1, 2, 3, 4])
-        unsafe string.withUnsafeBytes { #expect(unsafe $0.elementsEqual([1, 2, 3, 4])) }
+        #expect(string.bytes.elementsEqual([1, 2, 3, 4]))
     }
 
     @Test(

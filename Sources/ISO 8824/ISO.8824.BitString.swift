@@ -67,14 +67,4 @@ extension ISO.`8824`.BitString: Hashable {}
 
 extension ISO.`8824`.BitString: Sendable {}
 
-extension ISO.`8824`.BitString {
-    @inlinable
-    public func withUnsafeBytes<R, E: Swift::Error>(
-        _ body: (UnsafeRawBufferPointer) throws(E) -> R
-    ) throws(E) -> R {
-        let result = self.bytes.withUnsafeBytes { buffer in
-            Result { () throws(E) -> R in unsafe try body(buffer) }
-        }
-        return try result.get()
-    }
-}
+extension ISO.`8824`.BitString {}
