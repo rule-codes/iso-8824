@@ -66,5 +66,3 @@ extension ISO.`8824`.BitString {
 extension ISO.`8824`.BitString: Hashable {}
 
 extension ISO.`8824`.BitString: Sendable {}
-
-extension ISO.`8824`.BitString {}

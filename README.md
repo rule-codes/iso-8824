@@ -7,6 +7,7 @@ Class: standard.
 ## Products
 
 - `ISO 8824` (library)
+- `ISO 8824 Test Support` (library)
 
 ## Platforms
 
@@ -47,3 +48,7 @@ Class: standard.
 - `ISO.8824.UTF8String` (struct)
 - `ISO.8824.UniversalString` (struct)
 - `ISO.8824.VisibleString` (struct)
+
+## Laws
+
+- `ISO.`8824`.Laws.bigEndianBytes(rebuild:)`

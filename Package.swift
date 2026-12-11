@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "ISO 8824", targets: ["ISO 8824"])
+        .library(name: "ISO 8824", targets: ["ISO 8824"]),
+        .library(name: "ISO 8824 Test Support", targets: ["ISO 8824 Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -26,11 +27,20 @@ let package = Package(
                 .product(name: "ISO", package: "iso"),
             ]
         ),
+        .target(
+            name: "ISO 8824 Test Support",
+            dependencies: [
+                .target(name: "ISO 8824")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "ISO 8824 Tests",
             dependencies: [
-                .target(name: "ISO 8824")
-            ]
+                .target(name: "ISO 8824"),
+                .target(name: "ISO 8824 Test Support"),
+            ],
+            path: "Tests/ISO 8824 Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
