@@ -258,4 +258,50 @@ extension `ISO.8824.GeneralizedTime Tests`.Test {
             }
         }
     }
+
+    @Test
+    func `years 0 through 9999 are accepted and 10000 is refused`() throws {
+        _ = try ISO.`8824`.GeneralizedTime(year: 0, month: 1, day: 1, hours: 0, minutes: 0, seconds: 0, fractionalSeconds: 0)
+        #expect(throws: ISO.`8824`.Error.self) {
+            try ISO.`8824`.GeneralizedTime(year: 10000, month: 1, day: 1, hours: 0, minutes: 0, seconds: 0, fractionalSeconds: 0)
+        }
+    }
+
+    @Test
+    func `no fraction digits mean zero and a fraction of one is refused`() throws {
+        let time = try ISO.`8824`.GeneralizedTime(
+            year: 2000,
+            month: 1,
+            day: 1,
+            hours: 0,
+            minutes: 0,
+            seconds: 0,
+            rawFractionalSeconds: ArraySlice<UInt8>()
+        )
+        #expect(time.fractionalSeconds == 0)
+        #expect(throws: ISO.`8824`.Error.self) {
+            try ISO.`8824`.GeneralizedTime(year: 2000, month: 1, day: 1, hours: 0, minutes: 0, seconds: 0, fractionalSeconds: 1)
+        }
+    }
+
+    @Test
+    func `two raw spellings of one Double are different values ordered by their digits`() throws {
+        func time(_ raw: String) throws -> ISO.`8824`.GeneralizedTime {
+            try ISO.`8824`.GeneralizedTime(
+                year: 2000,
+                month: 1,
+                day: 1,
+                hours: 0,
+                minutes: 0,
+                seconds: 0,
+                rawFractionalSeconds: ArraySlice(raw.utf8)
+            )
+        }
+        let short = try time("1")
+        let long = try time("10000000000000001")
+        #expect(short.fractionalSeconds == long.fractionalSeconds)
+        #expect(Array(long.rawFractionalSeconds) == Array("10000000000000001".utf8))
+        #expect(short != long)
+        #expect(short < long)
+    }
 }

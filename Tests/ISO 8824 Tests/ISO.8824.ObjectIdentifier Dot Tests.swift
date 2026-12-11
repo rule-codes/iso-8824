@@ -54,3 +54,33 @@ extension `ISO.8824.ObjectIdentifier Dot Tests` {
         }
     }
 }
+
+extension `ISO.8824.ObjectIdentifier Dot Tests` {
+    @Suite
+    struct `Object identifier arcs and encoded form` {
+        @Test(arguments: ["1", "2", "1.a", "1.2a"])
+        func `fewer than two arcs or a non-digit arc is refused`(_ text: String) {
+            #expect(throws: ISO.`8824`.Error.self) {
+                try ISO.`8824`.ObjectIdentifier(dotRepresentation: text)
+            }
+        }
+
+        @Test(arguments: [
+            [UInt8](),
+            [0x2A, 0x80, 0x01],
+            [0x2A, 0x86],
+            [0x2A, 0x81, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x00],
+        ])
+        func `empty content, a leading zero byte, an open subidentifier or one too large for UInt is refused`(_ bytes: [UInt8]) {
+            #expect(throws: ISO.`8824`.Error.self) {
+                try ISO.`8824`.ObjectIdentifier(encodedForm: bytes[...])
+            }
+        }
+
+        @Test
+        func `an identifier prints in dot form`() throws {
+            let identifier = try ISO.`8824`.ObjectIdentifier(encodedForm: [0x2A, 0x86, 0x48][...])
+            #expect(identifier.description == "1.2.840")
+        }
+    }
+}

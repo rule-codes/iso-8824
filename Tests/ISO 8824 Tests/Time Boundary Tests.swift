@@ -67,5 +67,14 @@ extension `Time Boundary Tests` {
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 60) }
             #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 0, 0, -1) }
         }
+
+        @Test
+        func `seconds may be 0 through 61 in both time types`() throws {
+            _ = try utc(2000, 1, 1, 0, 0, 0)
+            _ = try utc(2000, 1, 1, 23, 59, 61)
+            #expect(throws: ISO.`8824`.Error.self) { try utc(2000, 1, 1, 23, 59, 62) }
+            let generalized = try ISO.`8824`.GeneralizedTime(year: 2000, month: 1, day: 1, hours: 23, minutes: 59, seconds: 61, fractionalSeconds: 0)
+            #expect(generalized.seconds == 61)
+        }
     }
 }
