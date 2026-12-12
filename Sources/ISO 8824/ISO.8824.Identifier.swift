@@ -97,6 +97,12 @@ extension ISO.`8824`.Identifier: CustomStringConvertible {
         case .contextSpecific: tagClass = "contextSpecific"
         case .private: tagClass = "private"
         }
-        return "ISO.8824.Identifier(tagNumber: \(self.tagNumber), tagClass: \(tagClass))"
+        var text = "ISO.8824.Identifier(tagNumber: "
+        text.reserveCapacity(64)
+        text += String(self.tagNumber)
+        text += ", tagClass: "
+        text += tagClass
+        text += ")"
+        return text
     }
 }

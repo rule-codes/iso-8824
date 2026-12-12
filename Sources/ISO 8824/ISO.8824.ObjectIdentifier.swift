@@ -91,11 +91,14 @@ extension ISO.`8824`.ObjectIdentifier {
     @inlinable
     public init(elements: some Swift::Collection<UInt>) throws(ISO.`8824`.Error) {
         var iterator = elements.makeIterator()
-        try self.init(_components: &iterator)
+        try self.init(_components: &iterator, capacity: 2 * elements.count)
     }
 
     @inlinable
-    init(_components iterator: inout some IteratorProtocol<UInt>) throws(ISO.`8824`.Error) {
+    init(
+        _components iterator: inout some IteratorProtocol<UInt>,
+        capacity: Int
+    ) throws(ISO.`8824`.Error) {
         var bytes = [UInt8]()
 
         guard let firstComponent = iterator.next(), let secondComponent = iterator.next() else {
@@ -115,6 +118,7 @@ extension ISO.`8824`.ObjectIdentifier {
         guard !overflow else {
             throw ISO.`8824`.Error.invalidASN1Object(reason: "Unable to store OID subidentifier")
         }
+        bytes.reserveCapacity(capacity)
         ISO.`8824`.ObjectIdentifier._writeOIDSubidentifier(serializedFirstComponent, into: &bytes)
 
         while let component = iterator.next() {
@@ -143,7 +147,7 @@ extension ISO.`8824`.ObjectIdentifier: ExpressibleByStringLiteral {
             throw ISO.`8824`.Error.invalidStringRepresentation(reason: "Invalid octet in OID")
         }
         var components = Dotted(dotRepresentation.utf8)
-        try self.init(_components: &components)
+        try self.init(_components: &components, capacity: dotRepresentation.utf8.count)
     }
 
     @inlinable
