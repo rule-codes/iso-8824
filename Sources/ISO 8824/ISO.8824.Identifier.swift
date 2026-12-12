@@ -90,6 +90,13 @@ extension ISO.`8824`.Identifier: Sendable {}
 extension ISO.`8824`.Identifier: CustomStringConvertible {
     @inlinable
     public var description: String {
-        return "ISO.8824.Identifier(tagNumber: \(self.tagNumber), tagClass: \(self.tagClass))"
+        let tagClass: String
+        switch self.tagClass {
+        case .universal: tagClass = "universal"
+        case .application: tagClass = "application"
+        case .contextSpecific: tagClass = "contextSpecific"
+        case .private: tagClass = "private"
+        }
+        return "ISO.8824.Identifier(tagNumber: \(self.tagNumber), tagClass: \(tagClass))"
     }
 }

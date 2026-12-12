@@ -90,8 +90,13 @@ extension ISO.`8824`.ObjectIdentifier {
 
     @inlinable
     public init(elements: some Swift::Collection<UInt>) throws(ISO.`8824`.Error) {
-        var bytes = [UInt8]()
         var iterator = elements.makeIterator()
+        try self.init(_components: &iterator)
+    }
+
+    @inlinable
+    init(_components iterator: inout some IteratorProtocol<UInt>) throws(ISO.`8824`.Error) {
+        var bytes = [UInt8]()
 
         guard let firstComponent = iterator.next(), let secondComponent = iterator.next() else {
             throw ISO.`8824`.Error.tooFewOIDComponents(
@@ -132,21 +137,13 @@ extension ISO.`8824`.ObjectIdentifier: ExpressibleByStringLiteral {
 
     @inlinable
     public init(dotRepresentation: Substring) throws(ISO.`8824`.Error) {
-        let octetArray = dotRepresentation.utf8.split(
-            separator: UInt8(ascii: "."),
-            omittingEmptySubsequences: false
-        )
-
-        let elements = try octetArray.map { octet throws(ISO.`8824`.Error) -> UInt in
-            guard octet.allSatisfy({ $0 >= UInt8(ascii: "0") && $0 <= UInt8(ascii: "9") }),
-                let uintOctet = UInt(Substring(octet))
-            else {
-                throw ISO.`8824`.Error.invalidStringRepresentation(reason: "Invalid octet in OID")
-            }
-            return uintOctet
+        var validation = Dotted(dotRepresentation.utf8)
+        while validation.next() != nil {}
+        guard !validation.invalid else {
+            throw ISO.`8824`.Error.invalidStringRepresentation(reason: "Invalid octet in OID")
         }
-
-        try self.init(elements: elements)
+        var components = Dotted(dotRepresentation.utf8)
+        try self.init(_components: &components)
     }
 
     @inlinable

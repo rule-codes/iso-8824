@@ -1,36 +1,52 @@
 extension ISO.`8824` {
 
     public struct Error: Swift::Error, Hashable, CustomStringConvertible {
-        @usableFromInline
-        let backing: Backing
+        public let code: Code
 
         @usableFromInline
-        init(backing: Backing) {
-            self.backing = backing
+        let reason: String
+
+        @usableFromInline
+        let file: String
+
+        @usableFromInline
+        let line: UInt
+
+        @usableFromInline
+        let identifier: ISO.`8824`.Identifier?
+
+        @usableFromInline
+        init(
+            code: Code,
+            reason: String,
+            file: String,
+            line: UInt,
+            identifier: ISO.`8824`.Identifier? = nil
+        ) {
+            self.code = code
+            self.reason = reason
+            self.file = file
+            self.line = line
+            self.identifier = identifier
         }
     }
 }
 
 extension ISO.`8824`.Error {
 
-    public var code: Code {
-        self.backing.code
+    public static func == (lhs: ISO.`8824`.Error, rhs: ISO.`8824`.Error) -> Bool {
+        lhs.code == rhs.code
     }
 
-    private var reason: String {
-        self.backing.reason
-    }
-
-    private var file: String {
-        self.backing.file
-    }
-
-    private var line: UInt {
-        self.backing.line
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(self.code)
     }
 
     public var description: String {
-        "ISO.8824.Error.\(self.code): \(self.reason) \(self.file):\(self.line)"
+        if let identifier = self.identifier {
+            return "ISO.8824.Error.\(self.code): \(identifier) \(self.file):\(self.line)"
+        }
+        return "ISO.8824.Error.\(self.code): \(self.reason) \(self.file):\(self.line)"
     }
 
     @inline(never)
@@ -40,12 +56,11 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .unexpectedFieldType,
-                reason: "\(identifier)",
-                file: file,
-                line: line
-            )
+            code: .unexpectedFieldType,
+            reason: "",
+            file: file,
+            line: line,
+            identifier: identifier
         )
     }
 
@@ -56,12 +71,10 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .invalidASN1Object,
-                reason: reason,
-                file: file,
-                line: line
-            )
+            code: .invalidASN1Object,
+            reason: reason,
+            file: file,
+            line: line
         )
     }
 
@@ -72,12 +85,10 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .invalidASN1IntegerEncoding,
-                reason: reason,
-                file: file,
-                line: line
-            )
+            code: .invalidASN1IntegerEncoding,
+            reason: reason,
+            file: file,
+            line: line
         )
     }
 
@@ -87,12 +98,10 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .truncatedASN1Field,
-                reason: "",
-                file: file,
-                line: line
-            )
+            code: .truncatedASN1Field,
+            reason: "",
+            file: file,
+            line: line
         )
     }
 
@@ -103,12 +112,10 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .unsupportedFieldLength,
-                reason: reason,
-                file: file,
-                line: line
-            )
+            code: .unsupportedFieldLength,
+            reason: reason,
+            file: file,
+            line: line
         )
     }
 
@@ -119,12 +126,10 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .invalidStringRepresentation,
-                reason: reason,
-                file: file,
-                line: line
-            )
+            code: .invalidStringRepresentation,
+            reason: reason,
+            file: file,
+            line: line
         )
     }
 
@@ -135,12 +140,10 @@ extension ISO.`8824`.Error {
         line: UInt = #line
     ) -> ISO.`8824`.Error {
         return ISO.`8824`.Error(
-            backing: .init(
-                code: .tooFewOIDComponents,
-                reason: reason,
-                file: file,
-                line: line
-            )
+            code: .tooFewOIDComponents,
+            reason: reason,
+            file: file,
+            line: line
         )
     }
 }

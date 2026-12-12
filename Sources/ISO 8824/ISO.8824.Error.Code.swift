@@ -30,6 +30,14 @@ extension ISO.`8824`.Error.Code {
     public static let tooFewOIDComponents = ISO.`8824`.Error.Code(.tooFewOIDComponents)
 
     public var description: String {
-        return String(describing: self.backingCode)
+        switch self.backingCode {
+        case .unexpectedFieldType: "unexpectedFieldType"
+        case .invalidASN1Object: "invalidASN1Object"
+        case .invalidASN1IntegerEncoding: "invalidASN1IntegerEncoding"
+        case .truncatedASN1Field: "truncatedASN1Field"
+        case .unsupportedFieldLength: "unsupportedFieldLength"
+        case .invalidStringRepresentation: "invalidStringRepresentation"
+        case .tooFewOIDComponents: "tooFewOIDComponents"
+        }
     }
 }
