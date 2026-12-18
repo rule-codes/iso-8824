@@ -64,14 +64,16 @@ extension ISO.`8824`.PrintableString: Hashable {}
 
 extension ISO.`8824`.PrintableString: Sendable {}
 
-extension ISO.`8824`.PrintableString: ExpressibleByStringLiteral {
-    @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+#if !hasFeature(Embedded)
+    extension ISO.`8824`.PrintableString: ExpressibleByStringLiteral {
+        @inlinable
+        public init(stringLiteral value: StringLiteralType) {
 
-        do throws(ISO.`8824`.Error) {
-            try self.init(contentBytes: ArraySlice(value.utf8))
-        } catch {
-            preconditionFailure("PrintableString literal must be valid: \(error)")
+            do throws(ISO.`8824`.Error) {
+                try self.init(contentBytes: ArraySlice(value.utf8))
+            } catch {
+                preconditionFailure("PrintableString literal must be valid: \(error)")
+            }
         }
     }
-}
+#endif

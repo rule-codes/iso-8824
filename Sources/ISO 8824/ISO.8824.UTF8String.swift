@@ -42,9 +42,11 @@ extension ISO.`8824`.UTF8String: Hashable {}
 
 extension ISO.`8824`.UTF8String: Sendable {}
 
-extension ISO.`8824`.UTF8String: ExpressibleByStringLiteral {
-    @inlinable
-    public init(stringLiteral value: StringLiteralType) {
-        self.init(value)
+#if !hasFeature(Embedded)
+    extension ISO.`8824`.UTF8String: ExpressibleByStringLiteral {
+        @inlinable
+        public init(stringLiteral value: StringLiteralType) {
+            self.init(value)
+        }
     }
-}
+#endif

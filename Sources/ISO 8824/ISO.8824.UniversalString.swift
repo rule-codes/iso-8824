@@ -23,21 +23,23 @@ extension ISO.`8824`.UniversalString: Hashable {}
 
 extension ISO.`8824`.UniversalString: Sendable {}
 
-extension ISO.`8824`.UniversalString: ExpressibleByStringLiteral {
-    @inlinable
-    public init(stringLiteral value: StringLiteralType) {
-        var content: [UInt8] = []
-        _ = transcode(
-            value.utf8.makeIterator(),
-            from: UTF8.self,
-            to: UTF32.self,
-            stoppingOnError: false
-        ) { scalar in
-            content.append(UInt8(truncatingIfNeeded: scalar >> 24))
-            content.append(UInt8(truncatingIfNeeded: scalar >> 16))
-            content.append(UInt8(truncatingIfNeeded: scalar >> 8))
-            content.append(UInt8(truncatingIfNeeded: scalar))
+#if !hasFeature(Embedded)
+    extension ISO.`8824`.UniversalString: ExpressibleByStringLiteral {
+        @inlinable
+        public init(stringLiteral value: StringLiteralType) {
+            var content: [UInt8] = []
+            _ = transcode(
+                value.utf8.makeIterator(),
+                from: UTF8.self,
+                to: UTF32.self,
+                stoppingOnError: false
+            ) { scalar in
+                content.append(UInt8(truncatingIfNeeded: scalar >> 24))
+                content.append(UInt8(truncatingIfNeeded: scalar >> 16))
+                content.append(UInt8(truncatingIfNeeded: scalar >> 8))
+                content.append(UInt8(truncatingIfNeeded: scalar))
+            }
+            self.init(contentBytes: ArraySlice(content))
         }
-        self.init(contentBytes: ArraySlice(content))
     }
-}
+#endif

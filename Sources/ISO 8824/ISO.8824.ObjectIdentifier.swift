@@ -128,33 +128,35 @@ extension ISO.`8824`.ObjectIdentifier {
     }
 }
 
-extension ISO.`8824`.ObjectIdentifier: ExpressibleByStringLiteral {
-    @inlinable
-    public init(stringLiteral dotRepresentation: String) {
+#if !hasFeature(Embedded)
+    extension ISO.`8824`.ObjectIdentifier: ExpressibleByStringLiteral {
+        @inlinable
+        public init(stringLiteral dotRepresentation: String) {
 
-        do throws(ISO.`8824`.Error) {
-            try self.init(dotRepresentation: dotRepresentation)
-        } catch {
-            preconditionFailure("ObjectIdentifier literal must be valid: \(error)")
+            do throws(ISO.`8824`.Error) {
+                try self.init(dotRepresentation: dotRepresentation)
+            } catch {
+                preconditionFailure("ObjectIdentifier literal must be valid: \(error)")
+            }
+        }
+
+        @inlinable
+        public init(dotRepresentation: Substring) throws(ISO.`8824`.Error) {
+            var validation = Dotted(dotRepresentation.utf8)
+            while validation.next() != nil {}
+            guard !validation.invalid else {
+                throw ISO.`8824`.Error.invalidStringRepresentation(reason: "Invalid octet in OID")
+            }
+            var components = Dotted(dotRepresentation.utf8)
+            try self.init(_components: &components, capacity: dotRepresentation.utf8.count)
+        }
+
+        @inlinable
+        public init(dotRepresentation: String) throws(ISO.`8824`.Error) {
+            try self.init(dotRepresentation: Substring(dotRepresentation))
         }
     }
-
-    @inlinable
-    public init(dotRepresentation: Substring) throws(ISO.`8824`.Error) {
-        var validation = Dotted(dotRepresentation.utf8)
-        while validation.next() != nil {}
-        guard !validation.invalid else {
-            throw ISO.`8824`.Error.invalidStringRepresentation(reason: "Invalid octet in OID")
-        }
-        var components = Dotted(dotRepresentation.utf8)
-        try self.init(_components: &components, capacity: dotRepresentation.utf8.count)
-    }
-
-    @inlinable
-    public init(dotRepresentation: String) throws(ISO.`8824`.Error) {
-        try self.init(dotRepresentation: Substring(dotRepresentation))
-    }
-}
+#endif
 
 extension ISO.`8824`.ObjectIdentifier: ExpressibleByArrayLiteral {
     @inlinable

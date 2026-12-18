@@ -47,14 +47,16 @@ extension ISO.`8824`.IA5String: Hashable {}
 
 extension ISO.`8824`.IA5String: Sendable {}
 
-extension ISO.`8824`.IA5String: ExpressibleByStringLiteral {
-    @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+#if !hasFeature(Embedded)
+    extension ISO.`8824`.IA5String: ExpressibleByStringLiteral {
+        @inlinable
+        public init(stringLiteral value: StringLiteralType) {
 
-        do throws(ISO.`8824`.Error) {
-            try self.init(contentBytes: ArraySlice(value.utf8))
-        } catch {
-            preconditionFailure("IA5String literal must be valid: \(error)")
+            do throws(ISO.`8824`.Error) {
+                try self.init(contentBytes: ArraySlice(value.utf8))
+            } catch {
+                preconditionFailure("IA5String literal must be valid: \(error)")
+            }
         }
     }
-}
+#endif

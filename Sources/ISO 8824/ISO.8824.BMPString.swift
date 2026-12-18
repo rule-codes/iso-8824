@@ -23,25 +23,27 @@ extension ISO.`8824`.BMPString: Hashable {}
 
 extension ISO.`8824`.BMPString: Sendable {}
 
-extension ISO.`8824`.BMPString: ExpressibleByStringLiteral {
-    @inlinable
-    public init(stringLiteral value: StringLiteralType) {
-        guard
-            value.utf16.allSatisfy({ codeUnit in
-                !(0xD800...0xDFFF).contains(codeUnit)
-            })
-        else {
-            preconditionFailure(
-                "BMPString cannot contain characters outside the Basic Multilingual Plane: '\(value)'"
+#if !hasFeature(Embedded)
+    extension ISO.`8824`.BMPString: ExpressibleByStringLiteral {
+        @inlinable
+        public init(stringLiteral value: StringLiteralType) {
+            guard
+                value.utf16.allSatisfy({ codeUnit in
+                    !(0xD800...0xDFFF).contains(codeUnit)
+                })
+            else {
+                preconditionFailure(
+                    "BMPString cannot contain characters outside the Basic Multilingual Plane: '\(value)'"
+                )
+            }
+
+            self.init(
+                contentBytes: ArraySlice(
+                    value.utf16.flatMap { codeUnit in
+                        [UInt8(truncatingIfNeeded: codeUnit >> 8), UInt8(truncatingIfNeeded: codeUnit)]
+                    }
+                )
             )
         }
-
-        self.init(
-            contentBytes: ArraySlice(
-                value.utf16.flatMap { codeUnit in
-                    [UInt8(truncatingIfNeeded: codeUnit >> 8), UInt8(truncatingIfNeeded: codeUnit)]
-                }
-            )
-        )
     }
-}
+#endif
