@@ -6,7 +6,7 @@ enum `Literal Trap Tests` {}
 extension `Literal Trap Tests` {
     @Suite
     struct `Invalid literals and assignments trap` {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an invalid object identifier literal traps`() async {
             await #expect(processExitsWith: .failure) {
                 let identifier: ISO.`8824`.ObjectIdentifier = "1"
@@ -18,7 +18,7 @@ extension `Literal Trap Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an invalid string literal traps`() async {
             await #expect(processExitsWith: .failure) {
                 let string: ISO.`8824`.PrintableString = "*"
@@ -34,7 +34,7 @@ extension `Literal Trap Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a BMP string literal outside the Basic Multilingual Plane traps`() async {
             await #expect(processExitsWith: .failure) {
                 let string: ISO.`8824`.BMPString = "😀"
@@ -42,7 +42,7 @@ extension `Literal Trap Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `assigning invalid bytes to a checked string traps`() async {
             await #expect(processExitsWith: .failure) {
                 var string: ISO.`8824`.PrintableString = "a"
