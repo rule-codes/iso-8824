@@ -37,13 +37,13 @@ extension ISO.`8824`.BMPString: Sendable {}
                 )
             }
 
-            self.init(
-                contentBytes: ArraySlice(
-                    value.utf16.flatMap { codeUnit in
-                        [UInt8(truncatingIfNeeded: codeUnit >> 8), UInt8(truncatingIfNeeded: codeUnit)]
-                    }
-                )
-            )
+            var content = ArraySlice<UInt8>()
+            content.reserveCapacity(2 * value.utf16.count)
+            for codeUnit in value.utf16 {
+                content.append(UInt8(truncatingIfNeeded: codeUnit >> 8))
+                content.append(UInt8(truncatingIfNeeded: codeUnit))
+            }
+            self.init(contentBytes: content)
         }
     }
 #endif

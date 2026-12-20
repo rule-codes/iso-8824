@@ -90,6 +90,14 @@ extension ISO.`8824`.Identifier: Sendable {}
 extension ISO.`8824`.Identifier: CustomStringConvertible {
     @inlinable
     public var description: String {
+        var text = ""
+        text.reserveCapacity(64)
+        self.write(to: &text)
+        return text
+    }
+
+    @usableFromInline
+    func write(to text: inout String) {
         let tagClass: String
         switch self.tagClass {
         case .universal: tagClass = "universal"
@@ -97,12 +105,10 @@ extension ISO.`8824`.Identifier: CustomStringConvertible {
         case .contextSpecific: tagClass = "contextSpecific"
         case .private: tagClass = "private"
         }
-        var text = "ISO.8824.Identifier(tagNumber: "
-        text.reserveCapacity(64)
+        text += "ISO.8824.Identifier(tagNumber: "
         text += String(self.tagNumber)
         text += ", tagClass: "
         text += tagClass
         text += ")"
-        return text
     }
 }

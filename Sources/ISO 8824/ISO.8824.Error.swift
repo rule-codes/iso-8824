@@ -48,7 +48,7 @@ extension ISO.`8824`.Error {
         text += self.code.description
         text += ": "
         if let identifier = self.identifier {
-            text += identifier.description
+            identifier.write(to: &text)
         } else {
             text += self.reason
         }

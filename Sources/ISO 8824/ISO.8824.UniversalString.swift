@@ -27,19 +27,16 @@ extension ISO.`8824`.UniversalString: Sendable {}
     extension ISO.`8824`.UniversalString: ExpressibleByStringLiteral {
         @inlinable
         public init(stringLiteral value: StringLiteralType) {
-            var content: [UInt8] = []
-            _ = transcode(
-                value.utf8.makeIterator(),
-                from: UTF8.self,
-                to: UTF32.self,
-                stoppingOnError: false
-            ) { scalar in
-                content.append(UInt8(truncatingIfNeeded: scalar >> 24))
-                content.append(UInt8(truncatingIfNeeded: scalar >> 16))
-                content.append(UInt8(truncatingIfNeeded: scalar >> 8))
-                content.append(UInt8(truncatingIfNeeded: scalar))
+            var content = ArraySlice<UInt8>()
+            content.reserveCapacity(4 * value.unicodeScalars.count)
+            for scalar in value.unicodeScalars {
+                let code = scalar.value
+                content.append(UInt8(truncatingIfNeeded: code >> 24))
+                content.append(UInt8(truncatingIfNeeded: code >> 16))
+                content.append(UInt8(truncatingIfNeeded: code >> 8))
+                content.append(UInt8(truncatingIfNeeded: code))
             }
-            self.init(contentBytes: ArraySlice(content))
+            self.init(contentBytes: content)
         }
     }
 #endif
