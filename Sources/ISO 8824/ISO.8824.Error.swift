@@ -43,10 +43,20 @@ extension ISO.`8824`.Error {
     }
 
     public var description: String {
+        var text = "ISO.8824.Error."
+        text.reserveCapacity(128 + self.reason.utf8.count + self.file.utf8.count)
+        text += self.code.description
+        text += ": "
         if let identifier = self.identifier {
-            return "ISO.8824.Error.\(self.code): \(identifier) \(self.file):\(self.line)"
+            text += identifier.description
+        } else {
+            text += self.reason
         }
-        return "ISO.8824.Error.\(self.code): \(self.reason) \(self.file):\(self.line)"
+        text += " "
+        text += self.file
+        text += ":"
+        text += String(self.line)
+        return text
     }
 
     @inline(never)

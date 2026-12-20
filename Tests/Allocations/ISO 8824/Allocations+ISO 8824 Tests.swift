@@ -31,5 +31,22 @@
                 Benchmark.consume(ISO.`8824`.Identifier.sequence.description)
             }
         }
+
+        @Test
+        func `ISO 8824 object identifiers counted by hand`() {
+            let oid: ISO.`8824`.ObjectIdentifier = "1.2.840.113549.1.1.11"
+            Self.record("ISO.`8824`.ObjectIdentifier.init(stringLiteral:)", expected: 1) {
+                Benchmark.consume(ISO.`8824`.ObjectIdentifier(stringLiteral: "1.2.840.113549.1.1.11"))
+            }
+            Self.record("ISO.`8824`.ObjectIdentifier.init(arrayLiteral:)", expected: 1) {
+                Benchmark.consume(ISO.`8824`.ObjectIdentifier(arrayLiteral: 1, 2, 840, 113549, 1, 1, 11))
+            }
+            Self.record("ISO.`8824`.ObjectIdentifier.oidComponents", expected: 1) {
+                Benchmark.consume(oid.oidComponents)
+            }
+            Self.record("ISO.`8824`.ObjectIdentifier.description", expected: 1) {
+                Benchmark.consume(oid.description)
+            }
+        }
     }
 #endif

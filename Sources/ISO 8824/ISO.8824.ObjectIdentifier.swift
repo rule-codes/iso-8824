@@ -40,12 +40,21 @@ extension ISO.`8824`.ObjectIdentifier {
 
     @inlinable
     public var oidComponents: [UInt] {
+        var components = [UInt]()
+        components.reserveCapacity(bytes.count + 1)
+        self._forEachComponent { components.append($0) }
+        return components
+    }
+
+    @inlinable
+    package func _forEachComponent(_ body: (UInt) -> Void) {
         var content = bytes
 
-        var subcomponents = [UInt]()
+        var isFirst = true
         while content.count > 0 {
+            let subcomponent: UInt
             do throws(ISO.`8824`.Error) {
-                subcomponents.append(try content.readUIntUsing8BitBytesASN1Discipline())
+                subcomponent = try content.readUIntUsing8BitBytesASN1Discipline()
             } catch {
                 preconditionFailure(
                     """
@@ -54,26 +63,22 @@ extension ISO.`8824`.ObjectIdentifier {
                     """
                 )
             }
+            if isFirst {
+                isFirst = false
+                let (first, second) =
+                    subcomponent < 80
+                    ? subcomponent.quotientAndRemainder(dividingBy: 40)
+                    : (2, subcomponent - 80)
+                body(first)
+                body(second)
+            } else {
+                body(subcomponent)
+            }
         }
-
-        var oidComponents = [UInt]()
-        oidComponents.reserveCapacity(subcomponents.count + 1)
-
-        var subcomponentSlice = subcomponents[...]
-        guard let firstEncodedSubcomponent = subcomponentSlice.popFirst() else {
-            preconditionFailure(
-                "Zero components in OID. ISO.8824.ObjectIdentifier validates the encoded format during initialisation and this should be impossible."
-            )
-        }
-
-        let (firstSubcomponent, secondSubcomponent) =
-            firstEncodedSubcomponent < 80
-            ? firstEncodedSubcomponent.quotientAndRemainder(dividingBy: 40)
-            : (2, firstEncodedSubcomponent - 80)
-        oidComponents.append(firstSubcomponent)
-        oidComponents.append(secondSubcomponent)
-        oidComponents.append(contentsOf: subcomponentSlice)
-        return oidComponents
+        precondition(
+            !isFirst,
+            "Zero components in OID. ISO.8824.ObjectIdentifier validates the encoded format during initialisation and this should be impossible."
+        )
     }
 
     @inlinable
@@ -173,7 +178,15 @@ extension ISO.`8824`.ObjectIdentifier: ExpressibleByArrayLiteral {
 extension ISO.`8824`.ObjectIdentifier: CustomStringConvertible {
     @inlinable
     public var description: String {
-        self.oidComponents.map { String($0) }.joined(separator: ".")
+        var result = ""
+        result.reserveCapacity(bytes.count * 4)
+        var isFirst = true
+        self._forEachComponent { component in
+            if !isFirst { result.append(".") }
+            isFirst = false
+            result.append(String(component))
+        }
+        return result
     }
 }
 
