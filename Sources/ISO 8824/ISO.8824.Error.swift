@@ -7,7 +7,7 @@ extension ISO.`8824` {
         let reason: String
 
         @usableFromInline
-        let file: String
+        let fileID: String
 
         @usableFromInline
         let line: UInt
@@ -19,13 +19,13 @@ extension ISO.`8824` {
         init(
             code: Code,
             reason: String,
-            file: String,
+            fileID: String,
             line: UInt,
             identifier: ISO.`8824`.Identifier? = nil
         ) {
             self.code = code
             self.reason = reason
-            self.file = file
+            self.fileID = fileID
             self.line = line
             self.identifier = identifier
         }
@@ -44,7 +44,7 @@ extension ISO.`8824`.Error {
 
     public var description: String {
         var text = "ISO.8824.Error."
-        text.reserveCapacity(128 + self.reason.utf8.count + self.file.utf8.count)
+        text.reserveCapacity(128 + self.reason.utf8.count + self.fileID.utf8.count)
         text += self.code.description
         text += ": "
         if let identifier = self.identifier {
@@ -53,7 +53,7 @@ extension ISO.`8824`.Error {
             text += self.reason
         }
         text += " "
-        text += self.file
+        text += self.fileID
         text += ":"
         text += String(self.line)
         return text
@@ -68,7 +68,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .unexpectedFieldType,
             reason: "",
-            file: file,
+            fileID: file,
             line: line,
             identifier: identifier
         )
@@ -83,7 +83,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .invalidASN1Object,
             reason: reason,
-            file: file,
+            fileID: file,
             line: line
         )
     }
@@ -97,7 +97,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .invalidASN1IntegerEncoding,
             reason: reason,
-            file: file,
+            fileID: file,
             line: line
         )
     }
@@ -110,7 +110,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .truncatedASN1Field,
             reason: "",
-            file: file,
+            fileID: file,
             line: line
         )
     }
@@ -124,7 +124,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .unsupportedFieldLength,
             reason: reason,
-            file: file,
+            fileID: file,
             line: line
         )
     }
@@ -138,7 +138,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .invalidStringRepresentation,
             reason: reason,
-            file: file,
+            fileID: file,
             line: line
         )
     }
@@ -152,7 +152,7 @@ extension ISO.`8824`.Error {
         return ISO.`8824`.Error(
             code: .tooFewOIDComponents,
             reason: reason,
-            file: file,
+            fileID: file,
             line: line
         )
     }
