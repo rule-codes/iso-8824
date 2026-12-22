@@ -132,9 +132,6 @@
             let last = bytes.index(before: bytes.endIndex)
             Self.record("ISO.`8824`.Integer.Bytes.subscript(_:)", expected: 0) { Benchmark.consume(bytes[first]) }
             Self.record("ISO.`8824`.Integer.Bytes.Index.<(_:_:)", expected: 0) { Benchmark.consume(first < last) }
-            Self.record("ISO.`8824`.Integer.Bytes.Index.>(_:_:)", expected: 0) { Benchmark.consume(first > last) }
-            Self.record("ISO.`8824`.Integer.Bytes.Index.<=(_:_:)", expected: 0) { Benchmark.consume(first <= last) }
-            Self.record("ISO.`8824`.Integer.Bytes.Index.>=(_:_:)", expected: 0) { Benchmark.consume(first >= last) }
             Self.record("ISO.`8824`.Integer.Bytes.Index.advanced(by:)", expected: 0) {
                 Benchmark.consume(first.advanced(by: 1))
             }

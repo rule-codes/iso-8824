@@ -72,7 +72,7 @@ extension ISO.`8824`.PrintableString: Sendable {}
             do throws(ISO.`8824`.Error) {
                 try self.init(contentBytes: ArraySlice(value.utf8))
             } catch {
-                preconditionFailure("PrintableString literal must be valid: \(error)")
+                preconditionFailure()
             }
         }
     }

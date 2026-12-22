@@ -22,5 +22,3 @@ extension ISO.`8824`.OctetString {
 extension ISO.`8824`.OctetString: Hashable {}
 
 extension ISO.`8824`.OctetString: Sendable {}
-
-extension ISO.`8824`.OctetString {}

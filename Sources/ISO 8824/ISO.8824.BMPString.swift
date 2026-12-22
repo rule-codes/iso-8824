@@ -32,9 +32,7 @@ extension ISO.`8824`.BMPString: Sendable {}
                     !(0xD800...0xDFFF).contains(codeUnit)
                 })
             else {
-                preconditionFailure(
-                    "BMPString cannot contain characters outside the Basic Multilingual Plane: '\(value)'"
-                )
+                preconditionFailure()
             }
 
             var content = ArraySlice<UInt8>()

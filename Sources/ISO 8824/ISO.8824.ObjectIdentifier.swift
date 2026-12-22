@@ -56,12 +56,7 @@ extension ISO.`8824`.ObjectIdentifier {
             do throws(ISO.`8824`.Error) {
                 subcomponent = try content.readUIntUsing8BitBytesASN1Discipline()
             } catch {
-                preconditionFailure(
-                    """
-                    Error while trying to read UInt using 8 bit ASN.1 Discipline: \(error). \
-                    ISO.`8824`.ObjectIdentifier validates the encoded format during initialisation and this should be impossible.
-                    """
-                )
+                preconditionFailure()
             }
             if isFirst {
                 isFirst = false
@@ -75,10 +70,7 @@ extension ISO.`8824`.ObjectIdentifier {
                 body(subcomponent)
             }
         }
-        precondition(
-            !isFirst,
-            "Zero components in OID. ISO.8824.ObjectIdentifier validates the encoded format during initialisation and this should be impossible."
-        )
+        precondition(!isFirst)
     }
 
     @inlinable
@@ -129,7 +121,7 @@ extension ISO.`8824`.ObjectIdentifier {
         while let component = iterator.next() {
             ISO.`8824`.ObjectIdentifier._writeOIDSubidentifier(component, into: &bytes)
         }
-        self.init(_bytes: bytes[...])
+        self.init(_bytes: bytes[bytes.startIndex...])
     }
 }
 
@@ -141,7 +133,7 @@ extension ISO.`8824`.ObjectIdentifier {
             do throws(ISO.`8824`.Error) {
                 try self.init(dotRepresentation: dotRepresentation)
             } catch {
-                preconditionFailure("ObjectIdentifier literal must be valid: \(error)")
+                preconditionFailure()
             }
         }
 
@@ -170,7 +162,7 @@ extension ISO.`8824`.ObjectIdentifier: ExpressibleByArrayLiteral {
         do throws(ISO.`8824`.Error) {
             try self.init(elements: elements)
         } catch {
-            preconditionFailure("ObjectIdentifier literal must be valid: \(error)")
+            preconditionFailure()
         }
     }
 }

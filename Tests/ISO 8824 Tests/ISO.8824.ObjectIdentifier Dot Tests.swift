@@ -82,5 +82,14 @@ extension `ISO.8824.ObjectIdentifier Dot Tests` {
             let identifier = try ISO.`8824`.ObjectIdentifier(encodedForm: [0x2A, 0x86, 0x48][...])
             #expect(identifier.description == "1.2.840")
         }
+
+        @Test
+        func `the literals and the encoded form give the same components`() throws {
+            let dotted: ISO.`8824`.ObjectIdentifier = "2.999.840"
+            let listed: ISO.`8824`.ObjectIdentifier = [2, 999, 840]
+            #expect(dotted == listed)
+            #expect(dotted.oidComponents == [2, 999, 840])
+            #expect(try ISO.`8824`.ObjectIdentifier(encodedForm: dotted.bytes).oidComponents == [2, 999, 840])
+        }
     }
 }

@@ -75,8 +75,8 @@ extension ArraySlice where Element == UInt8 {
                 fractionalSecondsAsString = "0." + String(repeating: "0", count: -exponent - 1) + digits
             }
 
-            assert(fractionalSecondsAsString.starts(with: "0."), "Invalid fractional seconds")
-            assert(fractionalSecondsAsString.last != "0", "Trailing zeros in fractional seconds")
+            assert(fractionalSecondsAsString.starts(with: "0."))
+            assert(fractionalSecondsAsString.last != "0")
 
             self.append(contentsOf: fractionalSecondsAsString.utf8.dropFirst(2))
         }

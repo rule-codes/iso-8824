@@ -28,21 +28,6 @@ extension ISO.`8824`.Integer.Bytes.Index: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         return lhs._byteNumber > rhs._byteNumber
     }
-
-    @inlinable
-    public static func > (lhs: Self, rhs: Self) -> Bool {
-        return lhs._byteNumber < rhs._byteNumber
-    }
-
-    @inlinable
-    public static func <= (lhs: Self, rhs: Self) -> Bool {
-        return lhs._byteNumber >= rhs._byteNumber
-    }
-
-    @inlinable
-    public static func >= (lhs: Self, rhs: Self) -> Bool {
-        return lhs._byteNumber <= rhs._byteNumber
-    }
 }
 
 extension ISO.`8824`.Integer.Bytes.Index: Strideable {
