@@ -10,10 +10,10 @@ extension `Unchecked Strings Tests` {
 
         @Test
         func `teletex, universal, BMP and octet strings take any bytes`() {
-            #expect(ISO.`8824`.TeletexString(contentBytes: Self.bytes).bytes == Self.bytes)
-            #expect(ISO.`8824`.UniversalString(contentBytes: Self.bytes).bytes == Self.bytes)
-            #expect(ISO.`8824`.BMPString(contentBytes: Self.bytes).bytes == Self.bytes)
-            #expect(ISO.`8824`.OctetString(contentBytes: Self.bytes).bytes == Self.bytes)
+            #expect(ISO.`8824`.`1`.TeletexString(contentBytes: Self.bytes).bytes == Self.bytes)
+            #expect(ISO.`8824`.`1`.UniversalString(contentBytes: Self.bytes).bytes == Self.bytes)
+            #expect(ISO.`8824`.`1`.BMPString(contentBytes: Self.bytes).bytes == Self.bytes)
+            #expect(ISO.`8824`.`1`.OctetString(contentBytes: Self.bytes).bytes == Self.bytes)
         }
     }
 }

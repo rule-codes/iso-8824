@@ -9,11 +9,11 @@ extension `Literal Trap Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `an invalid object identifier literal traps`() async {
             await #expect(processExitsWith: .failure) {
-                let identifier: ISO.`8824`.ObjectIdentifier = "1"
+                let identifier: ISO.`8824`.`1`.ObjectIdentifier = "1"
                 print(identifier)
             }
             await #expect(processExitsWith: .failure) {
-                let identifier: ISO.`8824`.ObjectIdentifier = [1]
+                let identifier: ISO.`8824`.`1`.ObjectIdentifier = [1]
                 print(identifier)
             }
         }
@@ -21,15 +21,15 @@ extension `Literal Trap Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `an invalid string literal traps`() async {
             await #expect(processExitsWith: .failure) {
-                let string: ISO.`8824`.PrintableString = "*"
+                let string: ISO.`8824`.`1`.PrintableString = "*"
                 print(string.bytes.count)
             }
             await #expect(processExitsWith: .failure) {
-                let string: ISO.`8824`.VisibleString = "\u{7F}"
+                let string: ISO.`8824`.`1`.VisibleString = "\u{7F}"
                 print(string.bytes.count)
             }
             await #expect(processExitsWith: .failure) {
-                let string: ISO.`8824`.IA5String = "é"
+                let string: ISO.`8824`.`1`.IA5String = "é"
                 print(string.bytes.count)
             }
         }
@@ -37,7 +37,7 @@ extension `Literal Trap Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `a BMP string literal outside the Basic Multilingual Plane traps`() async {
             await #expect(processExitsWith: .failure) {
-                let string: ISO.`8824`.BMPString = "😀"
+                let string: ISO.`8824`.`1`.BMPString = "😀"
                 print(string.bytes.count)
             }
         }
@@ -45,17 +45,17 @@ extension `Literal Trap Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `assigning invalid bytes to a checked string traps`() async {
             await #expect(processExitsWith: .failure) {
-                var string: ISO.`8824`.PrintableString = "a"
+                var string: ISO.`8824`.`1`.PrintableString = "a"
                 string.bytes = [UInt8(ascii: "*")]
                 print(string.bytes.count)
             }
             await #expect(processExitsWith: .failure) {
-                var string: ISO.`8824`.VisibleString = "a"
+                var string: ISO.`8824`.`1`.VisibleString = "a"
                 string.bytes = [0x7F]
                 print(string.bytes.count)
             }
             await #expect(processExitsWith: .failure) {
-                var string: ISO.`8824`.IA5String = "a"
+                var string: ISO.`8824`.`1`.IA5String = "a"
                 string.bytes = [0x80]
                 print(string.bytes.count)
             }
