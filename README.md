@@ -4,6 +4,14 @@ Use this package when you need ASN.1 values that are valid by construction, such
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-8824", branch: "main")`
+- `.product(name: "ISO 8824", package: "iso-8824")`
+- `.product(name: "ISO 8824 Test Support", package: "iso-8824")`
+
 ## Products
 
 - `ISO 8824` (library)
@@ -46,6 +54,10 @@ Class: standard.
 - `ISO.8824.UTF8String` (struct)
 - `ISO.8824.UniversalString` (struct)
 - `ISO.8824.VisibleString` (struct)
+
+### ISO_8824_Test_Support
+
+- `ISO.8824.Laws` (enum)
 
 ## Laws
 
