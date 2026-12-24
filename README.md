@@ -72,6 +72,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ISO.8824.UniversalString` (typealias)
 - `ISO.8824.VisibleString` (typealias)
 
+### ISO_8824_Test_Support
+
+- `ISO.8824.1.Laws` (enum)
+- `ISO.8824.Laws` (typealias)
+
 ## Laws
 
 - ``ISO.`8824`.`1`.Laws.bigEndianBytes(rebuild:)``
