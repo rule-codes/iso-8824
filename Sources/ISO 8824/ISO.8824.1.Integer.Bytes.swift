@@ -37,7 +37,7 @@ extension ISO.`8824`.`1`.Integer.Bytes: RandomAccessCollection {
 extension FixedWidthInteger {
 
     @inlinable
-    public var neededBytes: Int {
+    package var neededBytes: Int {
         let neededBits = self.bitWidth - self.leadingZeroBitCount
         return (neededBits + 7) / 8
     }

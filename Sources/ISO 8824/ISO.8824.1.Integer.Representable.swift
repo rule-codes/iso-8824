@@ -1,12 +1,10 @@
 extension ISO.`8824`.`1`.Integer {
 
     public protocol Representable {
-        associatedtype IntegerBytes: RandomAccessCollection where IntegerBytes.Element == UInt8
-
         static var isSigned: Bool { get }
 
         func withBigEndianIntegerBytes<ReturnType, E: Swift::Error>(
-            _ body: (IntegerBytes) throws(E) -> ReturnType
+            _ body: (Span<UInt8>) throws(E) -> ReturnType
         ) throws(E) -> ReturnType
     }
 }
@@ -15,9 +13,15 @@ extension ISO.`8824`.`1`.Integer.Representable where Self: FixedWidthInteger {
     @inlinable
     @_disfavoredOverload
     public func withBigEndianIntegerBytes<ReturnType, E: Swift::Error>(
-        _ body: (ISO.`8824`.`1`.Integer.Bytes<Self>) throws(E) -> ReturnType
+        _ body: (Span<UInt8>) throws(E) -> ReturnType
     ) throws(E) -> ReturnType {
-        return try body(ISO.`8824`.`1`.Integer.Bytes(self))
+        let bytes = ISO.`8824`.`1`.Integer.Bytes(self)
+        return try withTemporaryAllocation(of: UInt8.self, capacity: bytes.count) { output throws(E) in
+            for byte in bytes {
+                output.append(byte)
+            }
+            return try body(output.span)
+        }
     }
 }
 
@@ -51,8 +55,8 @@ extension ArraySlice: ISO.`8824`.`1`.Integer.Representable where Element == UInt
     @inlinable
     @_disfavoredOverload
     public func withBigEndianIntegerBytes<ReturnType, E: Swift::Error>(
-        _ body: (ArraySlice<UInt8>) throws(E) -> ReturnType
+        _ body: (Span<UInt8>) throws(E) -> ReturnType
     ) throws(E) -> ReturnType {
-        return try body(self)
+        return try body(self.span)
     }
 }

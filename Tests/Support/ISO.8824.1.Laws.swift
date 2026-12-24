@@ -10,7 +10,7 @@ extension ISO.`8824`.`1`.Laws {
         rebuild value: I
     ) -> Bool {
         let rebuilt = value.withBigEndianIntegerBytes { bytes in
-            bytes.reduce(I.zero) { ($0 << 8) | I(truncatingIfNeeded: $1) }
+            bytes.indices.reduce(I.zero) { ($0 << 8) | I(truncatingIfNeeded: bytes[$1]) }
         }
         return rebuilt == value
     }
