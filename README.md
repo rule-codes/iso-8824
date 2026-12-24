@@ -1,6 +1,6 @@
 # iso-8824
 
-Use this package when you need ASN.1 values that are valid by construction, such as object identifiers, times and the restricted character strings, without tying them to an encoding.
+Use this package when you write a Swift package for a part of ISO 8824, on the ASN.1 notation, and need the shared namespace to put it in.
 
 Class: standard.
 
@@ -10,12 +10,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/iso-8824", branch: "main")`
 - `.product(name: "ISO 8824", package: "iso-8824")`
-- `.product(name: "ISO 8824 Test Support", package: "iso-8824")`
 
 ## Products
 
 - `ISO 8824` (library)
-- `ISO 8824 Test Support` (library)
 
 ## Platforms
 
@@ -30,56 +28,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### ISO_8824
 
 - `ISO.8824` (enum)
-- `ISO.8824.1` (enum)
-- `ISO.8824.1.BMPString` (struct)
-- `ISO.8824.1.BitString` (struct)
-- `ISO.8824.1.Error` (struct)
-- `ISO.8824.1.Error.Code` (struct)
-- `ISO.8824.1.GeneralizedTime` (struct)
-- `ISO.8824.1.IA5String` (struct)
-- `ISO.8824.1.Identifier` (struct)
-- `ISO.8824.1.Identifier.Class` (enum)
-- `ISO.8824.1.Integer` (enum)
-- `ISO.8824.1.Integer.Bytes` (struct)
-- `ISO.8824.1.Integer.Bytes.Index` (struct)
-- `ISO.8824.1.Integer.Bytes.Index.Stride` (typealias)
-- `ISO.8824.1.Integer.Representable` (protocol)
-- `ISO.8824.1.Null` (struct)
-- `ISO.8824.1.ObjectIdentifier` (struct)
-- `ISO.8824.1.ObjectIdentifier.NameAttributes` (enum)
-- `ISO.8824.1.ObjectIdentifier.OCSP` (enum)
-- `ISO.8824.1.OctetString` (struct)
-- `ISO.8824.1.PrintableString` (struct)
-- `ISO.8824.1.TeletexString` (struct)
-- `ISO.8824.1.UTCTime` (struct)
-- `ISO.8824.1.UTF8String` (struct)
-- `ISO.8824.1.UniversalString` (struct)
-- `ISO.8824.1.VisibleString` (struct)
-- `ISO.8824.BMPString` (typealias)
-- `ISO.8824.BitString` (typealias)
-- `ISO.8824.Error` (typealias)
-- `ISO.8824.GeneralizedTime` (typealias)
-- `ISO.8824.IA5String` (typealias)
-- `ISO.8824.Identifier` (typealias)
-- `ISO.8824.Integer` (typealias)
-- `ISO.8824.Null` (typealias)
-- `ISO.8824.ObjectIdentifier` (typealias)
-- `ISO.8824.OctetString` (typealias)
-- `ISO.8824.PrintableString` (typealias)
-- `ISO.8824.TeletexString` (typealias)
-- `ISO.8824.UTCTime` (typealias)
-- `ISO.8824.UTF8String` (typealias)
-- `ISO.8824.UniversalString` (typealias)
-- `ISO.8824.VisibleString` (typealias)
-
-### ISO_8824_Test_Support
-
-- `ISO.8824.1.Laws` (enum)
-- `ISO.8824.Laws` (typealias)
-
-## Laws
-
-- ``ISO.`8824`.`1`.Laws.bigEndianBytes(rebuild:)``
 
 ## Notice
 
