@@ -1,6 +1,6 @@
 # iso-8824
 
-Use this package when you write a Swift package for a part of ISO 8824, on the ASN.1 notation, and need the shared namespace to put it in.
+Use this package when you need ASN.1 values that are valid by construction, such as object identifiers, times and the restricted character strings, without tying them to an encoding.
 
 Class: standard.
 
