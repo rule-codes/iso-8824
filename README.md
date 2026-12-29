@@ -1,10 +1,12 @@
 # iso-8824
 
+An independent implementation of ISO 8824. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need ASN.1 values that are valid by construction, such as object identifiers, times and the restricted character strings, without tying them to an encoding.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
